@@ -1,6 +1,11 @@
 # Cluster TECHNE - Acesso e Utilização
 
 ## Como acessar o cluster?
+
+<p align="center">
+    <img width="300" height="300" alt="Add User-amico" src="https://github.com/user-attachments/assets/bd665f5e-6e67-458f-b57f-f20ce037854d" />
+</p>
+
 Para acessar a máquina virtual do cluster, utilize o comando no terminal:
 
 ```bash
@@ -38,6 +43,9 @@ scp -r /caminho/para/o/seu/diretorio <seu_nome_de_usuario>@libra:/home/<seu_nome
 ```
 
 ## Submissão de jobs
+<p align="center">
+    <img width="300" height="300" alt="Version control-cuate" src="https://github.com/user-attachments/assets/7ce3981c-ed7d-4029-abfc-4f341eac9ba2" />
+</p>
 
 O Slurm não executa seu programa diretamente. Em vez disso, você cria um script de shell `(normalmente com a extensão .sh)` que contém as diretivas `#SBATCH` para solicitar recursos do cluster.
 
