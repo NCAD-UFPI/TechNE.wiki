@@ -1,4 +1,8 @@
-# Cluster HPC TECHNE
+
+<img width="911" height="274" alt="techne_logo_extended2-removebg-preview" src="https://github.com/user-attachments/assets/c1574ee7-f32c-4132-a9fa-c019c4c6a727" />
+
+
+# TECHNE Wiki
 
 ## 1. Visão Geral do Cluster
 
