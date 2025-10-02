@@ -4,7 +4,7 @@
 </p>
 
 ## Tecnologias utilizadas
-O monitoramento é feito com **Grafana** e **Prometheus**, que coletam métricas do sistema e exibem em dashboards interativos.
+O monitoramento é feito com **Grafana** que recebe os dados coletados do **PostgreSQL**, que coletam métricas do sistema e exibem em dashboards interativos.
 
 ## Como acessar o dashboard?
 O dashboard pode ser acessado em:
