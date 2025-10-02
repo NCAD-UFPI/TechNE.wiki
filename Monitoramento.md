@@ -1,4 +1,7 @@
 # Cluster TECHNE - Monitoramento
+<p align="center">
+    <img width="300" height="300" alt="Business Plan-bro" src="https://github.com/user-attachments/assets/439d2325-d0d1-4a7d-bb3e-3486744283c2" />
+</p>
 
 ## Tecnologias utilizadas
 O monitoramento é feito com **Grafana** e **Prometheus**, que coletam métricas do sistema e exibem em dashboards interativos.
