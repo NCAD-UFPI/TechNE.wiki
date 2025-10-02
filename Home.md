@@ -21,10 +21,10 @@ garantindo que os recursos de CPU, GPU e memória sejam usados da melhor forma.
 ## Arquitetura
 O cluster **TECHNE** foi configurado em uma máquina virtual que atua como **controlador e nó de trabalho**.  
 Possui os seguintes recursos:
-- **Memória RAM:** 16 GB  
+- **Memória RAM:** 32 GB  
 - **CPU:** 4 vCPUs  
-- **GPU:** 1 NVIDIA (L4)  
-- **Armazenamento:** 20 GB  
+- **GPU:** 2 NVIDIA (L4)  
+- **Armazenamento:** 200 GB  
 - **Sistema Operacional:** Ubuntu 24.04.2 LTS
 
 ## Tecnologias utilizadas
