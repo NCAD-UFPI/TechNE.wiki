@@ -5,6 +5,8 @@
 # TECHNE Wiki - Apresentação (Home)
 
 ## O que é um cluster?
+<img width="200" height="200" alt="Server-amico" src="https://github.com/user-attachments/assets/1c3c8af3-205f-4da6-aeb7-5dc1adc8ad6b" />
+
 Um **cluster de computadores** é um conjunto de máquinas interconectadas que trabalham de forma coordenada para executar tarefas de alto desempenho. 
 Ele é utilizado em pesquisa científica, inteligência artificial, big data e simulações complexas.
 
@@ -20,12 +22,15 @@ garantindo que os recursos de CPU, GPU e memória sejam usados da melhor forma.
 
 ## Arquitetura
 O cluster **TECHNE** foi configurado em uma máquina virtual que atua como **controlador e nó de trabalho**.  
-Possui os seguintes recursos:
+Possui os seguintes recursos para a máquina virtual `libra`:
 - **Memória RAM:** 32 GB  
-- **CPU:** 4 vCPUs  
+- **CPU:** 2 vCPUs  
 - **GPU:** 2 NVIDIA (L4)  
 - **Armazenamento:** 200 GB  
 - **Sistema Operacional:** Ubuntu 24.04.2 LTS
+- **Processador (CPU):** INTEL(R) XEON(R) GOLD 6526Y.
+- **Controladora de Áudio:** 82801I (ICH9 Family) HD Audio Controller.
+- **Controladora de Rede:** Virtio network device com a interface enp6s18 e o IP 10.94.15.242.
 
 ## Tecnologias utilizadas
 - **Proxmox** → Virtualização
