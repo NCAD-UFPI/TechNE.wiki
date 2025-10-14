@@ -3,6 +3,7 @@
 ## Estado do nó
 ### `State=IDLE`
 - ✅ Está pronto para uso.
+-----
 ### `State=Down`
 - 🚫 Pode estar relacionado a falta de energia, nesse caso, será necessário reiniciar os processos do slurm: `slurmd` e `slurmctld`
 ```
@@ -17,3 +18,9 @@ sinfo
 # ou
 scontrol show nodes
 ```
+-----
+### `State=MIX` & `State=Alloc`
+
+- 🚀 State=MIX → Está parcialmente ocupado _(Recursos disponíveis, ex: CPU, GPU)_
+- 🔒 State=Alloc → Está totalmente ocupado, os Jobs a seguir ficarão pendentes.
+
