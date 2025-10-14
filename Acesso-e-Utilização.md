@@ -28,6 +28,7 @@ Uma vez conectado, você estará no seu diretório de usuário `(/home/<seu_nome
 
 ## Transferência de arquivos
 Para transferir arquivos (datasets, scripts, etc) para o cluster, utilize `scp`:
+‼️**DO TERMINAL DO SISTEMA E NÃO NO TERMINAL DO CLUSTER**
 
 ```bash
 scp arquivo.py <usuario>@<ip-do-cluster>:/home/<usuario>/scripts/
