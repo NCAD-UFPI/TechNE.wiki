@@ -21,18 +21,89 @@ garantindo que os recursos de CPU, GPU e memória sejam usados da melhor forma.
 - Processamento paralelo de grandes volumes de dados
 - Computação de alto desempenho (HPC)
 
-## Arquitetura
-O cluster **TECHNE** foi configurado em uma máquina virtual que atua como **controlador e nó de trabalho**.  
-Possui os seguintes recursos para a máquina virtual `libra`:
-- **Memória RAM:** 32 GB  
-- **CPU:** 2 vCPUs  
-- **GPU:** 2 NVIDIA (L4)  
-- **Armazenamento:** 200 GB  
-- **Sistema Operacional:** Ubuntu 24.04.2 LTS
-- **Processador (CPU):** INTEL(R) XEON(R) GOLD 6526Y.
-- **Controladora de Áudio:** 82801I (ICH9 Family) HD Audio Controller.
-- **Controladora de Rede:** Virtio network device com a interface enp6s18 e o IP 10.94.15.242.
+# Arquitetura 
 
+### Estrutura Geral
+
+O cluster **TECHNE** segue uma arquitetura **distribuída** composta por **seis nós** principais, cada um com uma função específica dentro da operação do sistema:
+
+- **Slurm-Master** → Gerenciador central (controle, autenticação, SLURM, banco de dados)
+    
+- **GPU-Node01 / GPU-Node02** → Nós de computação (execução de jobs)
+    
+- **LLMNode01** → Nó especializado em inferência de modelos de linguagem (LLMs)
+    
+- **Storage Node** → Servidor de armazenamento compartilhado
+    
+- **Monitoring Node** → Coleta e visualização de métricas do cluster
+    
+
+---
+
+### Função de Cada Nó
+
+| **Nó**              | **IP**        | **Função Principal**                       | **Serviços Críticos**                                                                       | **Recursos de Hardware**    |
+| ------------------- | ------------- | ------------------------------------------ | ------------------------------------------------------------------------------------------- | --------------------------- |
+| **Slurm-Master**    | `10.94.80.10` | Gerenciador do cluster (Head Node)         | `slurmctld`, `slurmd`, `MariaDB`, autenticação SSH, gerenciamento de usuários, montagem NFS | CPU padrão, sem GPU         |
+| **GPU-Node01**      | `10.94.80.11` | Nó de computação principal                 | `slurmd`, execução de jobs intensivos (CPU/GPU)                                             | 2 × NVIDIA L4 (48 GB total) |
+| **GPU-Node02**      | `10.94.80.12` | Nó de jobs leves                           | `slurmd`, execução de tarefas curtas e pequenos scripts GPU                                 | 1 × NVIDIA L4 (24 GB)       |
+| **LLMNode01**       | `10.94.80.13` | Nó dedicado a LLMs (Large Language Models) | `vLLM`, modelo **Phi-3-mini-4k-instruct**, API HTTP local                                   | 1 × NVIDIA L4               |
+| **Storage Node**    | `10.94.80.xx` | Armazenamento compartilhado                | Servidor NFS com `/shared`, `/home` e `/outputs`                                            | 2.5 TB SSD/NVMe             |
+| **Monitoring Node** | `10.94.80.xx` | Monitoramento e métricas                   | `Grafana`, `Prometheus`, `PostgreSQL`, `collect_metrics.py`                                 | CPU padrão                  |
+|                     |               |                                            |                                                                                             |                             |
+
+## Detalhes dos Serviços
+
+### **SLURM (Simple Linux Utility for Resource Management)**
+
+O **SLURM** é o sistema responsável por **gerenciar filas e agendar jobs** no cluster.  
+Ele organiza o uso de CPU, GPU e memória, garantindo que os recursos sejam alocados de forma eficiente.
+
+- `slurmctld` → Daemon principal do controlador (executa no **Slurm-Master**)
+    
+- `slurmd` → Daemon de execução presente em cada nó de computação (`GPU-Node01`, `GPU-Node02`, `LLMNode01`)
+    
+- `slurmdbd` → Banco de dados do SLURM (armazenado via **MariaDB**)
+    
+
+---
+
+### **Serviços de LLM**
+
+O nó **LLMNode01** é dedicado a **inferência e testes de modelos de linguagem** (LLMs).  
+Ele utiliza o **vLLM** como servidor de inferência, atualmente rodando o modelo:
+
+- `Phi-3-mini-4k-instruct`
+    
+- API HTTP local acessível para integração de aplicações internas
+    
+
+---
+
+### **NFS – Network File System**
+
+O **Storage Node** atua como servidor de arquivos, exportando os diretórios principais via NFS:
+
+- `/home` → Diretórios pessoais de usuários
+    
+- `/shared` → Área comum para projetos e datasets
+    
+- `/outputs` → Resultados de execuções e logs
+    
+
+---
+
+### **Monitoramento e Métricas**
+
+O **Monitoring Node** concentra os serviços de **coleta e visualização de métricas** de hardware e software:
+
+- `Prometheus` → Coleta de métricas dos nós
+    
+- `Grafana` → Visualização em dashboards
+    
+- `collect_metrics.py` → Script interno que alimenta o Prometheus
+    
+- `PostgreSQL` → Armazena dados históricos e logs de performance
 ## Tecnologias utilizadas
 - **Proxmox** → Virtualização
 - **Slurm** → Gerenciamento de jobs e recursos
