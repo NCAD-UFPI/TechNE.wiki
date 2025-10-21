@@ -21,7 +21,7 @@ garantindo que os recursos de CPU, GPU e memória sejam usados da melhor forma.
 - Processamento paralelo de grandes volumes de dados
 - Computação de alto desempenho (HPC)
 
-# Arquitetura 
+## Arquitetura 
 
 ### Estrutura Geral
 
