@@ -115,12 +115,12 @@ Cada usuário possui uma conta **local** criada manualmente no nó de controle (
 
 - Contas são criadas com:
 ```bash
-	sudo adduser <nome_do_usuario> 
+sudo adduser <nome_do_usuario> 
 ```
 
 - Diretório pessoal: 
 ```
-	 /home/<usuario>/
+/home/<usuario>/
 ```
 
 - O administrador define a senha inicial e as permissões conforme o tipo de usuário
