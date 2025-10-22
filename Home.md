@@ -93,6 +93,7 @@ O **Storage Node** atua como servidor de arquivos, exportando os diretórios pri
 
 ---
 
+
 ### **Monitoramento e Métricas**
 
 O **Monitoring Node** concentra os serviços de **coleta e visualização de métricas** de hardware e software:
@@ -104,6 +105,97 @@ O **Monitoring Node** concentra os serviços de **coleta e visualização de mé
 - `collect_metrics.py` → Script interno que alimenta o Prometheus
     
 - `PostgreSQL` → Armazena dados históricos e logs de performance
+
+## Guia de Acesso ao Cluster TECHNE (NCAD-UFPI)
+
+###  1. Processo de Credenciais
+
+O acesso ao **Cluster TECHNE** é controlado pelo administrador do sistema (`manager`).  
+Cada usuário possui uma conta **local** criada manualmente no nó de controle (**Slurm-Master**).
+
+- Contas são criadas com:
+```bash
+	sudo adduser <nome_do_usuario> 
+```
+
+- Diretório pessoal: 
+```
+	 /home/<usuario>/
+```
+
+- O administrador define a senha inicial e as permissões conforme o tipo de usuário
+### 2. Acesso via SSH
+
+O **Slurm-Master (`10.94.80.10`)** é o **único ponto de entrada** do cluster.  
+Todo o acesso de usuários é realizado por este nó.
+
+**Comando de acesso:**
+```
+	ssh <usuario>@10.94.80.10
+```
+Durante o login, o sistema solicitará a senha configurada pelo administrador.  
+Após autenticação, o usuário é direcionado ao seu diretório pessoal:
+```
+	/home/<usuario>/
+```
+> È possível trocar a senha com o comando:
+```bash
+passwd 
+```
+### 3. Transferência de Arquivos
+
+O **Slurm-Master** também atua como **gateway de transferência**.  
+Os usuários podem enviar e receber arquivos utilizando **SCP** ou **SFTP**.
+>**Importante:** os comandos de transferência devem ser executados **na máquina local**, não dentro da sessão SSH.
+#### Upload de arquivo:
+```
+# 1. Arquivo:
+	scp <caminho_para_o_arquivo> usuario@10.94.80.10:/<diretorio_de_destino>
+	
+# 2. Diretório
+	scp -r <caminho_para_o_diretório> usuario@10.94.80.10:/<diretorio_de_destino>
+```
+#### Download de arquivo:
+```
+#1. Arquivo:
+	scp usuario@10.94.80.10:<caminho_para_o_arquivo> <diretório_de_destino>
+	
+# 2. Diretório
+	scp -r <caminho_para_o_diretório> usuario@10.94.80.10:/<diretorio_de_destino>
+	
+```
+#### Sessão SFTP interativa:
+- **Upload**
+```
+# 1. Inicia a conexão com o servidor remoto
+	sftp usuario@10.94.80.10
+	
+# 2. Envia o arquivo (da pasta onde foi iniciada a coneção) para o server remoto 
+	sftp> put arquivo.txt
+	
+```
+- **Download**
+```
+# 1. Inicia a conexão com o servidor remoto
+	sftp usuario@10.94.80.10
+	
+# 2. Envia o arquivo (da pasta onde foi iniciada a coneção) para o server remoto 
+	sftp> put arquivo.txt
+	
+```
+>Use `ls`, `cd`, `pwd`, `lpwd` e `exit` dentro do SFTP para navegar.
+
+---
+### Resumo rápido
+
+| Item                          | Valor / Situação Atual          |
+| ----------------------------- | ------------------------------- |
+| **Ponto de Acesso**           | `ssh <usuario>@10.94.80.10`     |
+| **Gerenciamento de Usuários** | Local, via `adduser`            |
+| **Autenticação**              | Senha local (PAM)               |
+| **Transferência de Arquivos** | `scp` / `sftp` via Slurm-Master |
+| **Administrador**             | `manager`                       |
+
 ## Tecnologias utilizadas
 - **Proxmox** → Virtualização
 - **Slurm** → Gerenciamento de jobs e recursos
