@@ -131,12 +131,12 @@ Todo o acesso de usuários é realizado por este nó.
 
 **Comando de acesso:**
 ```
-	ssh <usuario>@10.94.80.10
+ssh <usuario>@10.94.80.10
 ```
 Durante o login, o sistema solicitará a senha configurada pelo administrador.  
 Após autenticação, o usuário é direcionado ao seu diretório pessoal:
 ```
-	/home/<usuario>/
+/home/<usuario>/
 ```
 > È possível trocar a senha com o comando:
 ```bash
@@ -150,37 +150,37 @@ Os usuários podem enviar e receber arquivos utilizando **SCP** ou **SFTP**.
 #### Upload de arquivo:
 ```
 # 1. Arquivo:
-	scp <caminho_para_o_arquivo> usuario@10.94.80.10:/<diretorio_de_destino>
+scp <caminho_para_o_arquivo> usuario@10.94.80.10:/<diretorio_de_destino>
 	
 # 2. Diretório
-	scp -r <caminho_para_o_diretório> usuario@10.94.80.10:/<diretorio_de_destino>
+scp -r <caminho_para_o_diretório> usuario@10.94.80.10:/<diretorio_de_destino>
 ```
 #### Download de arquivo:
 ```
 #1. Arquivo:
-	scp usuario@10.94.80.10:<caminho_para_o_arquivo> <diretório_de_destino>
+scp usuario@10.94.80.10:<caminho_para_o_arquivo> <diretório_de_destino>
 	
 # 2. Diretório
-	scp -r <caminho_para_o_diretório> usuario@10.94.80.10:/<diretorio_de_destino>
+scp -r <caminho_para_o_diretório> usuario@10.94.80.10:/<diretorio_de_destino>
 	
 ```
 #### Sessão SFTP interativa:
 - **Upload**
 ```
 # 1. Inicia a conexão com o servidor remoto
-	sftp usuario@10.94.80.10
+sftp usuario@10.94.80.10
 	
 # 2. Envia o arquivo (da pasta onde foi iniciada a coneção) para o server remoto 
-	sftp> put arquivo.txt
+sftp> put arquivo.txt
 	
 ```
 - **Download**
 ```
 # 1. Inicia a conexão com o servidor remoto
-	sftp usuario@10.94.80.10
+sftp usuario@10.94.80.10
 	
 # 2. Envia o arquivo (da pasta onde foi iniciada a coneção) para o server remoto 
-	sftp> put arquivo.txt
+sftp> put arquivo.txt
 	
 ```
 >Use `ls`, `cd`, `pwd`, `lpwd` e `exit` dentro do SFTP para navegar.
