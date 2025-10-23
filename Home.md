@@ -180,7 +180,7 @@ sftp> put arquivo.txt
 sftp usuario@10.94.80.10
 	
 # 2. Envia o arquivo (da pasta onde foi iniciada a coneção) para o server remoto 
-sftp> put arquivo.txt
+sftp> get arquivo.txt
 	
 ```
 >Use `ls`, `cd`, `pwd`, `lpwd` e `exit` dentro do SFTP para navegar.
