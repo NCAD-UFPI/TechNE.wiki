@@ -299,14 +299,14 @@ Executa uma tarefa de inferência utilizando o serviço **vLLM** no nó LLM.
 
 curl -X POST http://localhost:8000/infer -d '{"prompt": "Olá, TechNE!"}'
 ```
-### 5. Monitoramento e Controle de Jobs
+### 4. Monitoramento e Controle de Jobs
 | Comando                   | Ação                  | Descrição                             |
 | ------------------------- | --------------------- | ------------------------------------- |
 | `squeue -u $USER`         | Ver seus jobs ativos  | Mostra ID, estado e tempo de execução |
 | `scancel <jobid>`         | Cancelar um job       | Cancela o job especificado            |
 | `sinfo -N`                | Ver nós disponíveis   | Exibe status e partições dos nós      |
 | `scontrol show partition` | Detalhes de partições | Lista limites e parâmetros            |
-### 6. Resumo rápido
+### 5. Resumo rápido
 | Item                     | Valor                                 |
 | ------------------------ | ------------------------------------- |
 | **Partição padrão**      | `gpu_part`                            |
