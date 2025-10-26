@@ -186,7 +186,7 @@ sftp> get arquivo.txt
 >Use `ls`, `cd`, `pwd`, `lpwd` e `exit` dentro do SFTP para navegar.
 
 ---
-### Resumo rápido
+### 4. Resumo rápido
 
 | Item                          | Valor / Situação Atual          |
 | ----------------------------- | ------------------------------- |
