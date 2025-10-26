@@ -196,6 +196,127 @@ sftp> get arquivo.txt
 | **Transferência de Arquivos** | `scp` / `sftp` via Slurm-Master |
 | **Administrador**             | `manager`                       |
 
+## Como Usar o Cluster (Jobs e SLURM)
+
+### 1. Fundamentos do SLURM
+
+O **SLURM (Simple Linux Utility for Resource Management)** é o sistema responsável por gerenciar filas, agendar e monitorar *jobs* (tarefas) no **Cluster TECHNE**.  
+Ele distribui eficientemente o uso de **CPU**, **GPU** e **memória** entre os nós de computação.
+
+Cada tarefa submetida ao SLURM é chamada de **job** — um script que descreve os recursos necessários e o comando a executar.
+
+---
+
+####  Principais comandos SLURM
+
+| Comando   | Função                             | Exemplo                   |
+| --------- | ---------------------------------- | ------------------------- |
+| `srun`    | Executa um comando interativamente | `srun hostname`           |
+| `sbatch`  | Submete um job em lote             | `sbatch meu_script.slurm` |
+| `squeue`  | Lista os jobs na fila              | `squeue -u <usuario>`     |
+| `scancel` | Cancela um job específico          | `scancel <jobid>`         |
+| `sinfo`   | Exibe o status dos nós e partições | `sinfo -N -l`             |
+
+---
+
+### 2. Partições e Recursos do Cluster
+
+Atualmente o cluster possui **uma partição ativa** chamada `gpu_part`, que agrega todos os nós de computação (GPU e LLM).
+
+#### Configuração Real
+
+| Partição     | Nós incluídos                         | GPUs          | CPUs Totais | Memória Total | Observações                        |
+| ------------ | ------------------------------------- | ------------- | ----------- | ------------- | ---------------------------------- |
+| **gpu_part** | `gpunode01`, `gpunode02`, `llmnode01` | 4 × NVIDIA L4 | 40 vCPUs    | 124 GB        | Partição padrão para todos os jobs |
+
+---
+
+#### Detalhamento por Nó
+
+| Nó            | Função                            | GPUs          | CPUs | Memória | Estado |
+| ------------- | --------------------------------- | ------------- | ---- | ------- | ------ |
+| **gpunode01** | Nó de alto desempenho (intensivo) | 2 × NVIDIA L4 | 16   | 62 GB   | UP     |
+| **gpunode02** | Nó de jobs leves (rápidos)        | 1 × NVIDIA L4 | 12   | 31 GB   | UP     |
+| **llmnode01** | Nó dedicado a inferência de LLMs  | 1 × NVIDIA L4 | 12   | 31 GB   | UP     |
+
+---
+
+### 3. Submissão de Jobs (`sbatch`)
+
+Os jobs são submetidos por meio de **scripts de submissão** com extensão `.slurm`.  
+Cada script contém instruções para o SLURM sobre o uso de recursos e o comando a executar.
+
+#### Estrutura básica de um script
+
+```bash
+#!/bin/bash
+#SBATCH --job-name=meu_job        # Nome do job
+#SBATCH --output=saida_%j.out     # Arquivo de saída (%j = JobID)
+#SBATCH --error=erro_%j.err       # Arquivo de erro
+#SBATCH --partition=gpu_part      # Partição
+#SBATCH --nodes=1                 # Número de nós
+#SBATCH --ntasks=1                # Número de tarefas
+#SBATCH --gres=gpu:1              # Número de GPUs
+#SBATCH --cpus-per-task=4         # CPUs por tarefa
+#SBATCH --mem=8G                  # Memória total
+#SBATCH --time=01:00:00           # Tempo máximo (hh:mm:ss)
+
+# Carregar módulos necessários
+module load cuda/12.5
+
+# Comando do usuário
+python3 meu_script.py
+```
+#### Exemplo 2 — Job GPU (Treinamento de IA)
+
+Utiliza 1 GPU em `gpunode01` ou `gpunode02`.
+``` bash
+#!/bin/bash
+#SBATCH --job-name=gpu_treinamento
+#SBATCH --output=gpu_%j.out
+#SBATCH --partition=gpu_part
+#SBATCH --gres=gpu:1
+#SBATCH --cpus-per-task=8
+#SBATCH --mem=16G
+#SBATCH --time=02:00:00
+
+module load cuda/12.5
+python3 treino_modelo.py --epochs 50
+```
+#### Exemplo 3 — Job LLM (Inferência no llmnode01)
+
+Executa uma tarefa de inferência utilizando o serviço **vLLM** no nó LLM.
+``` bash
+#!/bin/bash
+#SBATCH --job-name=llm_inferencia
+#SBATCH --output=llm_%j.out
+#SBATCH --partition=gpu_part
+#SBATCH --nodelist=llmnode01
+#SBATCH --gres=gpu:1
+#SBATCH --cpus-per-task=8
+#SBATCH --mem=16G
+#SBATCH --time=00:30:00
+
+curl -X POST http://localhost:8000/infer -d '{"prompt": "Olá, TechNE!"}'
+```
+### 5. Monitoramento e Controle de Jobs
+| Comando                   | Ação                  | Descrição                             |
+| ------------------------- | --------------------- | ------------------------------------- |
+| `squeue -u $USER`         | Ver seus jobs ativos  | Mostra ID, estado e tempo de execução |
+| `scancel <jobid>`         | Cancelar um job       | Cancela o job especificado            |
+| `sinfo -N`                | Ver nós disponíveis   | Exibe status e partições dos nós      |
+| `scontrol show partition` | Detalhes de partições | Lista limites e parâmetros            |
+### 6. Resumo rápido
+| Item                     | Valor                                 |
+| ------------------------ | ------------------------------------- |
+| **Partição padrão**      | `gpu_part`                            |
+| **Nós de execução**      | `gpunode01`, `gpunode02`, `llmnode01` |
+| **Total de GPUs**        | 4 × NVIDIA L4                         |
+| **Comando de submissão** | `sbatch <script.slurm>`               |
+| **Ver jobs ativos**      | `squeue -u <usuario>`                 |
+| **Cancelar job**         | `scancel <jobid>`                     |
+
+
 ## Tecnologias utilizadas
 - **Proxmox** → Virtualização
 - **Slurm** → Gerenciamento de jobs e recursos
