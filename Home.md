@@ -73,7 +73,7 @@ Ele organiza o uso de CPU, GPU e memória, garantindo que os recursos sejam aloc
 O nó **LLMNode01** é dedicado a **inferência e testes de modelos de linguagem** (LLMs).  
 Ele utiliza o **vLLM** como servidor de inferência, atualmente rodando o modelo:
 
-- `Phi-3-mini-4k-instruct`
+- `Gemma-3-27b`
     
 - API HTTP local acessível para integração de aplicações internas
     
