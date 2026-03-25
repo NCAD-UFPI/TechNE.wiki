@@ -221,15 +221,15 @@ Cada tarefa submetida ao SLURM é chamada de **job** — um script que descreve 
 
 ### 2. Partições e Recursos do Cluster
 
-Atualmente o cluster possui **uma partição ativa** chamada `gpu_part`, que agrega todos os nós de computação (GPU e LLM).
+Atualmente o cluster possui **três partições ativas** chamadas de  `debuc`, `gpu` e `long` que agrega, no momento, somente os nós de computação (GPU).
 
 #### Configuração Real
 
-| Partição     | Nós incluídos            | GPUs          | CPUs Totais | Memória Total | Observações                        |
-| ------------ | -------------------------------------    | ----------- | -------------- | ------------- | -------------------------------------------- |
-| **debug**    | `gpunode01`, `gpunode02` | 4 × NVIDIA L4 | 28 vCPUs    | 93,9 GB        | Partição para jobs rápidos                                   |
-| **gpu**      | `gpunode01`, `gpunode02` | 4 × NVIDIA L4 | 28 vCPUs    | 93,9 GB        | Partição responsável por jobs com processamento intermediário|
-| **long**     | `gpunode01`, `gpunode02` | 4 × NVIDIA L4 | 28 vCPUs    | 93,9 GB        | Partição de jobs que necessitam de um longo período          |
+| Partição     | Nós incluídos            | GPUs          | CPUs Totais | MaxTime | Observações                                                 |   
+| ------------ | -------------------------------------    | ----------- | -------------- | ------------- | ------------------------------------ |
+| **debug**    | `gpunode01`, `gpunode02` | 3 × NVIDIA L4 | 28 vCPUs    | 30 min | Partição para jobs rápidos ou testes                         |
+| **gpu**      | `gpunode01`, `gpunode02` | 3 × NVIDIA L4 | 28 vCPUs    | 2 dias | Partição responsável por jobs intermediários|
+| **long**     | `gpunode01`, `gpunode02` | 3 × NVIDIA L4 | 28 vCPUs    | 7 dias | Partição de jobs que necessitam de um longo período          |
 
 ---
 
@@ -255,7 +255,7 @@ Cada script contém instruções para o SLURM sobre o uso de recursos e o comand
 #SBATCH --job-name=meu_job        # Nome do job
 #SBATCH --output=saida_%j.out     # Arquivo de saída (%j = JobID)
 #SBATCH --error=erro_%j.err       # Arquivo de erro
-#SBATCH --partition=gpu_part      # Partição
+#SBATCH --partition=gpu           # Partição
 #SBATCH --nodes=1                 # Número de nós
 #SBATCH --ntasks=1                # Número de tarefas
 #SBATCH --gres=gpu:1              # Número de GPUs
@@ -276,7 +276,7 @@ Utiliza 1 GPU em `gpunode01` ou `gpunode02`.
 #!/bin/bash
 #SBATCH --job-name=gpu_treinamento
 #SBATCH --output=gpu_%j.out
-#SBATCH --partition=gpu_part
+#SBATCH --partition=gpu
 #SBATCH --gres=gpu:1
 #SBATCH --cpus-per-task=8
 #SBATCH --mem=16G
@@ -292,7 +292,7 @@ Executa uma tarefa de inferência utilizando o serviço **vLLM** no nó LLM.
 #!/bin/bash
 #SBATCH --job-name=llm_inferencia
 #SBATCH --output=llm_%j.out
-#SBATCH --partition=gpu_part
+#SBATCH --partition=debug
 #SBATCH --nodelist=llmnode01
 #SBATCH --gres=gpu:1
 #SBATCH --cpus-per-task=8
