@@ -225,9 +225,11 @@ Atualmente o cluster possui **uma partição ativa** chamada `gpu_part`, que agr
 
 #### Configuração Real
 
-| Partição     | Nós incluídos                         | GPUs          | CPUs Totais | Memória Total | Observações                        |
-| ------------ | ------------------------------------- | ------------- | ----------- | ------------- | ---------------------------------- |
-| **gpu_part** | `gpunode01`, `gpunode02`, `llmnode01` | 4 × NVIDIA L4 | 40 vCPUs    | 124 GB        | Partição padrão para todos os jobs |
+| Partição     | Nós incluídos            | GPUs          | CPUs Totais | Memória Total | Observações                        |
+| ------------ | -------------------------------------    | ----------- | -------------- | ------------- | -------------------------------------------- |
+| **debug**    | `gpunode01`, `gpunode02` | 4 × NVIDIA L4 | 28 vCPUs    | 93,9 GB        | Partição para jobs rápidos                                   |
+| **gpu**      | `gpunode01`, `gpunode02` | 4 × NVIDIA L4 | 28 vCPUs    | 93,9 GB        | Partição responsável por jobs com processamento intermediário|
+| **long**     | `gpunode01`, `gpunode02` | 4 × NVIDIA L4 | 28 vCPUs    | 93,9 GB        | Partição de jobs que necessitam de um longo período          |
 
 ---
 
