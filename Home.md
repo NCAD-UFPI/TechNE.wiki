@@ -219,26 +219,28 @@ Cada tarefa submetida ao SLURM é chamada de **job** — um script que descreve 
 
 ---
 
-### 2. Partições e Recursos do Cluster
+### 2. Accounts, Partições e Recursos do Cluster
 
-Atualmente o cluster possui **três partições ativas** chamadas de  `debuc`, `gpu` e `long` que agrega, no momento, somente os nós de computação (GPU).
+Accounts em Slurm são usado em clusters de Computação de Alto Desempenho (HPC) com a finalidade da utilização de recursos e gerenciar limites de grupos. As contas são organizadas hierarquicamente, permitindo que associações entre usuários, clusters, partições e projetos gerenciem o acesso e prioridades de jobs, principalmente gerenciadas via [sacctmgr].
+
+Atualmente o cluster possui **três partições ativas** chamadas de  `debuc: Partição para jobs rápidos ou testes`, `gpu: Partição responsável por jobs por intermediários` e `long: Partição de jobs que necessitam de um longo período de tempo de execução` que agrega, no momento, somente os nós de computação (GPU).
 
 #### Configuração Real
 
-| Partição     | Nós incluídos            | GPUs          | CPUs Totais | MaxTime | Observações                                                 |   
-| ------------ | -------------------------------------    | ----------- | -------------- | ------------- | ------------------------------------ |
-| **debug**    | `gpunode01`, `gpunode02` | 3 × NVIDIA L4 | 28 vCPUs    | 30 min | Partição para jobs rápidos ou testes                         |
-| **gpu**      | `gpunode01`, `gpunode02` | 3 × NVIDIA L4 | 28 vCPUs    | 2 dias | Partição responsável por jobs intermediários|
-| **long**     | `gpunode01`, `gpunode02` | 3 × NVIDIA L4 | 28 vCPUs    | 7 dias | Partição de jobs que necessitam de um longo período          |
+| Partição     | Nós incluídos            | GPUs          | CPUs Totais | MaxTime | Accounts Permitidas                      |        
+| ------------ | -------------------------------------    | ----------- | --------| ---------------------------------------- |
+| **debug**    | `gpunode01`, `gpunode02` | 3 × NVIDIA L4 | 28 vCPUs    | 30 min | ´ncad´                                    |
+| **gpu**      | `gpunode01`, `gpunode02` | 3 × NVIDIA L4 | 28 vCPUs    | 2 dias | `lab_andre`, `lab_gavelino`, `lab_romuere`|
+| **long**     | `gpunode01`, `gpunode02` | 3 × NVIDIA L4 | 28 vCPUs    | 7 dias | `professores`                             |
 
 ---
 
 #### Detalhamento por Nó
 
-| Nó            | Função                            | GPUs          | CPUs | Memória | Estado |
-| ------------- | --------------------------------- | ------------- | ---- | ------- | ------ |
+| Nó            | Função                            | GPUs          | CPUs | Memória | Estado | 
+| ------------- | --------------------------------- | ------------- | ---- | ------- | ------ | 
 | **gpunode01** | Nó de alto desempenho (intensivo) | 2 × NVIDIA L4 | 16   | 62 GB   | UP     |
-| **gpunode02** | Nó de jobs leves (rápidos)        | 1 × NVIDIA L4 | 12   | 31 GB   | UP     |
+| **gpunode02** | Nó de jobs leves (rápidos)        | 1 × NVIDIA L4 | 12   | 31 GB   | UP     | 
 | **llmnode01** | Nó dedicado a inferência de LLMs  | 1 × NVIDIA L4 | 12   | 31 GB   | UP     |
 
 ---
@@ -308,10 +310,11 @@ curl -X POST http://localhost:8000/infer -d '{"prompt": "Olá, TechNE!"}'
 | `scancel <jobid>`         | Cancelar um job       | Cancela o job especificado            |
 | `sinfo -N`                | Ver nós disponíveis   | Exibe status e partições dos nós      |
 | `scontrol show partition` | Detalhes de partições | Lista limites e parâmetros            |
+
 ### 5. Resumo rápido
 | Item                     | Valor                                 |
 | ------------------------ | ------------------------------------- |
-| **Partição padrão**      | `debug`, `gpu`, `long`                |            |
+| **Partições disponíveis**| `debug`, `gpu`, `long`                |            |
 | **Nós de execução**      | `gpunode01`, `gpunode02`, `llmnode01` |
 | **Total de GPUs**        | 4 × NVIDIA L4                         |
 | **Comando de submissão** | `sbatch <script.slurm>`               |
