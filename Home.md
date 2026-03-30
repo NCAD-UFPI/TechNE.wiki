@@ -223,15 +223,15 @@ Cada tarefa submetida ao SLURM é chamada de **job** — um script que descreve 
 
  - **Accounts** em Slurm são usado em clusters de Computação de Alto Desempenho (HPC) com a finalidade da utilização de recursos e gerenciar limites de grupos. As contas são organizadas hierarquicamente, permitindo que associações entre usuários, clusters, partições e projetos gerenciem o acesso e prioridades de jobs, principalmente gerenciadas via [sacctmgr].
 
-- Atualmente o cluster possui **três partições ativas** chamadas de  `debuc: Partição para jobs rápidos ou testes`, `gpu: Partição responsável por jobs por intermediários` e `long: Partição de jobs que necessitam de um longo período de tempo de execução` que agrega, no momento, somente os nós de computação (GPU).
+- Atualmente o cluster possui **três partições ativas** chamadas de  `debug: Partição para jobs rápidos ou testes`, `gpu: Partição responsável por jobs por intermediários` e `long: Partição de jobs que necessitam de um longo período de tempo de execução` que agrega, no momento, somente os nós de computação (GPU).
 
 #### Configuração Real
 
-| Partição     | Nós incluídos            | GPUs          | CPUs Totais | MaxTime | Accounts Permitidas                 |  Prioridade |      
-| ------------ | -------------------------| ------------- | ----------- | --------| ----------------------------------- | ----------- |
-| **debug**    | `gpunode01`, `gpunode02` | 3 × NVIDIA L4 | 28 vCPUs    | 30 min | ncad                                 |  100        |
-| **gpu**      | `gpunode01`, `gpunode02` | 3 × NVIDIA L4 | 28 vCPUs    | 2 dias | lab_andre, lab_gavelino, lab_romuere |  50         |
-| **long**     | `gpunode01`, `gpunode02` | 3 × NVIDIA L4 | 28 vCPUs    | 7 dias | professores                          |  10         |
+| Partição     | Nós incluídos            | GPUs          | CPUs Totais | MaxTime | Accounts Permitidas                      |  Prioridade |      
+| ------------ | -------------------------| ------------- | ----------- | --------| ---------------------------------------- | ----------- |
+| **debug**    | `gpunode01`, `gpunode02` | 3 × NVIDIA L4 | 28 vCPUs    | 30 min | `ncad`                                    |  `100`      |
+| **gpu**      | `gpunode01`, `gpunode02` | 3 × NVIDIA L4 | 28 vCPUs    | 2 dias | `lab_andre`, `lab_gavelino`, `lab_romuere`|  `50`       |
+| **long**     | `gpunode01`, `gpunode02` | 3 × NVIDIA L4 | 28 vCPUs    | 7 dias | `professores`                             |  `10`       |
 
 ---
 
