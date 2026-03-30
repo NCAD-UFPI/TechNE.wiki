@@ -311,7 +311,7 @@ curl -X POST http://localhost:8000/infer -d '{"prompt": "Olá, TechNE!"}'
 ### 5. Resumo rápido
 | Item                     | Valor                                 |
 | ------------------------ | ------------------------------------- |
-| **Partição padrão**      | `gpu_part`                            |
+| **Partição padrão**      | `debug`, `gpu`, `long`                |            |
 | **Nós de execução**      | `gpunode01`, `gpunode02`, `llmnode01` |
 | **Total de GPUs**        | 4 × NVIDIA L4                         |
 | **Comando de submissão** | `sbatch <script.slurm>`               |
