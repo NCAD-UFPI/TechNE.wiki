@@ -8,7 +8,7 @@
 <p align="center">
     <img width="300" height="300" alt="Server-amico" src="https://github.com/user-attachments/assets/1c3c8af3-205f-4da6-aeb7-5dc1adc8ad6b" />
 </p>
-Um **cluster de computadores** é um conjunto de máquinas interconectadas que trabalham de forma coordenada para executar tarefas de alto desempenho. 
+Um cluster de computadores é um conjunto de máquinas interconectadas que trabalham de forma coordenada para executar tarefas de alto desempenho. 
 Ele é utilizado em pesquisa científica, inteligência artificial, big data e simulações complexas.
 
 ## Como funciona?
