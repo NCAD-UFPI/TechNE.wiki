@@ -225,12 +225,14 @@ Cada tarefa submetida ao SLURM é chamada de **job** — um script que descreve 
 
 - Atualmente o cluster possui **três partições ativas** chamadas de  `debug: Partição para jobs rápidos ou testes`, `gpu: Partição responsável por jobs por intermediários` e `long: Partição de jobs que necessitam de um longo período de tempo de execução` que agrega, no momento, somente os nós de computação (GPU).
 
+- Para ter acesso a uma determinada partição é necessário que seu usuário esteja vinculado a account correspondente. `debug: Todos os usuários do cluster tem acesso`, `gpu: Todos os usuários vinculados aos laboratórios de seus respectivos orientadores` e `long: Somente os professores têm acesso a essa partição`. 
+
 #### Configuração Real
 
 | Partição     | Nós incluídos            | GPUs          | CPUs Totais | MaxTime | Accounts Permitidas                      |  Prioridade |      
 | ------------ | -------------------------| ------------- | ----------- | --------| ---------------------------------------- | ----------- |
 | **debug**    | `gpunode01`, `gpunode02` | 3 × NVIDIA L4 | 28 vCPUs    | 30 min | `ncad`                                    |  `100`      |
-| **gpu**      | `gpunode01`, `gpunode02` | 3 × NVIDIA L4 | 28 vCPUs    | 2 dias | `lab_andre`, `lab_gavelino`, `lab_romuere`|  `50`       |
+| **gpu**      | `gpunode01`, `gpunode02` | 3 × NVIDIA L4 | 28 vCPUs    | 2 dias | `laboratórios`                            |  `50`       |
 | **long**     | `gpunode01`, `gpunode02` | 3 × NVIDIA L4 | 28 vCPUs    | 7 dias | `professores`                             |  `10`       |
 
 ---
